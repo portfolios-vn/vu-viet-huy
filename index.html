@@ -9,6 +9,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vũ Viết Huy</title>
+<script data-early>/* same rule as measure(): choose the pulling layout before the first paint, so nothing jumps */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.clientWidth >= 760 && innerHeight >= 560) document.documentElement.classList.add('live');</script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/asap-condensed-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/work-sans-variable.woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -20,7 +22,7 @@
 <main data-layout="free">
   <section class="hero" aria-labelledby="name">
     <div class="tug" data-hauls="#school"><div class="stage t-blue">
-      <div class="top"><p class="lead">I'm a physics student heading into electrical engineering. My class won the tug of war at our school festival. I've also pulled with four co-authors, four engineering undergraduates and a team of volunteers.</p>
+      <div class="top"><div class="intro"><p class="lead">I'm Huy. Physics is my subject at school, and my class won the tug of war at our school festival.</p><div class="me-tbc" data-slot="about"><b>About me, to come</b><span>What I like, what I am curious about and what I do outside class, in my own words</span></div></div>
       <div class="face" data-slot="portrait"><img fetchpriority="high" src="assets/portrait-huy.webp" srcset="assets/portrait-huy-551.webp 551w, assets/portrait-huy.webp 1102w" sizes="(max-width: 760px) 44vw, 480px" width="1102" height="1654" alt="My portrait: white shirt, white background"></div></div>
       <div class="floor"></div><canvas class="back" aria-hidden="true"></canvas>
       <h1 id="name" class="word" data-fit="0.54" data-fit-s="0.66" data-tall="0.42">Vũ Viết Huy</h1>
@@ -31,7 +33,7 @@
     <div class="haul"><div class="hs"><div class="field t-lime"><h2 id="school-h"><span class="s" data-fit="0.88" data-line>Where I</span> <span class="b" data-fit="0.92" data-tall="0.46">started</span></h2><div class="floor"></div><i class="eye" aria-hidden="true"></i></div></div></div>
     <div class="chap t-lime"><div class="in">
 <ul class="rows"><li class="open">I started in the specialised Physics class at Nguyen Trai High School for the Gifted in Hai Phong in September 2024. I finish in June 2027.</li></ul>
-<ul class="marks"><li><b>1420</b>SAT, 2026</li><li><b>7.5</b>IELTS Academic, 2026</li><li><b>8.5</b>Grade 10 average, out of 10</li><li><b>8.5</b>Grade 11 average, out of 10</li></ul>
+<div class="board" id="academics"><h3 class="ach">Academics</h3><ul class="marks"><li><b>1420</b>SAT, 2026</li><li><b>7.5</b>IELTS Academic, 2026</li><li><b>8.5</b>Grade 10 average, out of 10</li><li><b>8.5</b>Grade 11 average, out of 10</li></ul></div>
 <article class="prize" id="item-hai-phong-physics-in-english-2026"><div class="pt"><p class="shout">Third Prize</p><h3>Hai Phong City Contest in Mathematics and Natural Sciences in English, Physics</h3><p class="meta">State/Regional, 2026, grade 11</p></div><div class="gallery" data-gallery><div class="row"><figure style="--r: 1.4147"><img loading="lazy" src="assets/cert-physics-english-2026-960.webp" srcset="assets/cert-physics-english-2026-480.webp 480w, assets/cert-physics-english-2026-960.webp 960w, assets/cert-physics-english-2026-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 640px" width="1600" height="1131" alt="Third Prize certificate, Hai Phong city contest in natural sciences in English, Physics, personal details blurred" decoding="async"></figure></div></div></article>
       <div class="three" data-hang>
 <article id="item-excellent-student-2025-2026"><div class="gallery" data-gallery><div class="row"><figure style="--r: 1.4147"><img loading="lazy" src="assets/cert-excellent-student-2026-960.webp" srcset="assets/cert-excellent-student-2026-480.webp 480w, assets/cert-excellent-student-2026-960.webp 960w, assets/cert-excellent-student-2026-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 640px" width="1600" height="1131" alt="Excellent Student award, Nguyen Trai High School for the Gifted, 2025-2026" decoding="async"></figure></div></div><h3>Excellent Student, Nguyen Trai High School for the Gifted, 2025-2026</h3><p class="meta">School award, 2026, grade 11</p></article>
@@ -106,19 +108,41 @@
   </div></div></div></section>
 </main>
 
+<script data-main>
+(function () {
+  var q = window.matchMedia('(min-width: 1024px)'), done = false, ok;
+  if (q.matches) (window.portfolioReady = window.portfolioReady || []).push(new Promise(function (r) { ok = r; }));
+  function start() { if (done || !q.matches) return; done = true; var sent = false; var im = document.querySelector('img[fetchpriority="high"]');
+    var paint = function () { try { new PerformanceObserver(function (l, o) { o.disconnect(); window.setTimeout(load, 0); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) { requestAnimationFrame(function () { setTimeout(load, 60); }); } };
+    if (im && im.decode) im.decode().then(paint, paint); else paint();
+    setTimeout(load, 1200);
+    function load() { if (sent) return; sent = true; var s = document.createElement('script'); s.onload = s.onerror = ok || null; s.src = 'main.js'; document.body.appendChild(s); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  q.addEventListener('change', start);
+})();
+</script>
 <script data-start>
 (function () {
-  var begun = false, on = ['scroll', 'touchstart', 'pointerdown', 'wheel', 'keydown'];
-  function begin() { if (begun) return; begun = true; on.forEach(function (n) { removeEventListener(n, begin); }); var s = document.createElement('script'); s.src = 'main.js'; document.body.appendChild(s); }
-  if (matchMedia('(max-width: 760px)').matches && scrollY < 4) {
-    on.forEach(function (n) { addEventListener(n, begin, { passive: true }); });
-    addEventListener('load', function () { setTimeout(begin, 6000); });
-  } else begin();
   var v = document.querySelectorAll('video[data-poster]'), show = function (e) { e.poster = e.getAttribute('data-poster'); e.removeAttribute('data-poster'); };
   if (!('IntersectionObserver' in window)) { v.forEach(show); return; }
   var io = new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); show(x.target); } }); }, { rootMargin: '900px 0px' });
   v.forEach(function (e) { io.observe(e); });
 })();
+</script>
+<div class="screen-gate" data-screen-gate>
+<p class="screen-gate-name">Vũ Viết Huy</p>
+<p lang="vi">Trang này được thiết kế cho màn hình lớn. Vui lòng mở bằng máy tính.</p>
+<p lang="en">This page is made for a larger screen. Please open it on a laptop or desktop computer.</p>
+<p lang="zh-Hans">本网页专为大屏幕设计，请使用电脑打开。</p>
+<button type="button" data-gate-copy><span lang="vi">Sao chép liên kết</span> / <span lang="en">Copy link</span> / <span lang="zh-Hans">复制链接</span></button>
+</div>
+<script>
+document.querySelector('[data-gate-copy]').addEventListener('click', function (e) {
+  var b = e.currentTarget, u = location.href;
+  function ask() { window.prompt('Link', u); }
+  if (!navigator.clipboard) return ask();
+  navigator.clipboard.writeText(u).then(function () { b.textContent = 'Đã sao chép / Copied / 已复制'; }, ask);
+});
 </script>
 <script>
 (function () {
@@ -130,11 +154,31 @@
     if (loader) window.setTimeout(function () {
       if (loader.parentNode) loader.parentNode.removeChild(loader);
     }, 700);
+    if (window.dispatchEvent) window.dispatchEvent(new Event('portfolio:open'));
   }
-  if (document.readyState === 'complete') loaded();
-  else window.addEventListener('load', loaded);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(loaded);
-  window.setTimeout(loaded, 1500);
+  function prepare() {
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1024px)').matches) return loaded();
+    var waits = [].slice.call(window.portfolioReady || []);
+    if (document.fonts && document.fonts.ready) waits.push(document.fonts.ready);
+    [].forEach.call(document.images, function (im) {
+      im.loading = 'eager';
+      if (im.decode) waits.push(im.decode());
+    });
+    // One broken picture or scene must not hold the page.
+    Promise.all(waits.map(function (w) { return Promise.resolve(w).catch(function () {}); })).then(loaded);
+  }
+  // The first screen is on the glass before the other pictures are fetched, so they never compete with it.
+  // An animation frame is too early: it runs when drawing starts. The browser reports the real moment.
+  // The timer covers tabs opened in the background, which do not paint.
+  function painted() {
+    var gone = false, go = function () { if (!gone) { gone = true; prepare(); } };
+    if (!window.requestAnimationFrame) return go();
+    try { new PerformanceObserver(function (l, o) { o.disconnect(); window.setTimeout(go, 0); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) { window.requestAnimationFrame(function () { window.setTimeout(go, 60); }); }
+    window.setTimeout(go, 700);
+  }
+  if (document.readyState === 'complete') painted();
+  else window.addEventListener('load', painted);
+  window.setTimeout(loaded, 3000);
 
   var KEY = 'portfolio-lang';
   var nodes = document.querySelectorAll('[data-en][data-vi]');
@@ -178,6 +222,64 @@
     frame.setAttribute('width', '560');
     frame.setAttribute('height', '315');
     host.replaceChild(frame, button);
+  });
+})();
+</script>
+<script>
+(function () {
+  var SKIP = 'a, button, input, select, textarea, label, summary, dialog, [role=dialog], [data-loader], [data-screen-gate], [data-no-zoom]', view;
+  function media(el) { return el && /^(IMG|VIDEO)$/.test(el.tagName) && !el.closest(SKIP) && el.getBoundingClientRect().width >= 60 ? el : null; }
+  function text(el) { return [].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }); }
+  // A canvas or an empty layer may lie over the picture: look through it, but never through words or controls.
+  function pick(e) {
+    var t = e.target; if (!t || !t.closest || t.closest(SKIP)) return null;
+    if (media(t)) return t;
+    if (!e.clientX && !e.clientY || text(t) || !document.elementsFromPoint) return null;
+    var under = document.elementsFromPoint(e.clientX, e.clientY);
+    for (var i = 0; i < under.length; i++) { if (media(under[i])) return under[i]; if (under[i].closest(SKIP) || text(under[i])) return null; }
+    return null;
+  }
+  function busy() { return [].some.call(document.querySelectorAll('dialog[open], [role=dialog]'), function (d) { return d.open || d.getClientRects().length > 0; }); }
+  function largest(im) {
+    var best = '', w = 0;
+    (im.getAttribute('srcset') || '').split(',').forEach(function (p) { p = p.trim().split(/\s+/); if (parseInt(p[1], 10) > w) { w = parseInt(p[1], 10); best = p[0]; } });
+    return best || im.currentSrc || im.src;
+  }
+  function open(el) {
+    var film = el.tagName === 'VIDEO', nw = (film ? el.videoWidth : el.naturalWidth) || +el.getAttribute('width') || el.offsetWidth, nh = (film ? el.videoHeight : el.naturalHeight) || +el.getAttribute('height') || el.offsetHeight;
+    var r = el.getBoundingClientRect(), shown = getComputedStyle(el).objectFit === 'cover' ? Math.max(r.width, r.height * nw / nh) : Math.min(r.width, r.height * nw / nh);
+    var big = document.createElement(film ? 'video' : 'img'), was = film && !el.paused, d = view = document.createElement('dialog'), x = document.createElement('button'), label = el.getAttribute('aria-label') || el.alt || (film ? 'Video' : 'Picture');
+    function size() {
+      var fit = Math.min(innerWidth * 0.94, innerHeight * 0.96 * nw / nh), own = big.naturalWidth || nw;
+      var w = film ? fit : Math.min(fit, Math.max(own, shown * 1.6));
+      // Already nearly as tall as the window: go bigger and let the viewer scroll.
+      if (!film && w < shown * 1.25) w = Math.min(innerWidth * 0.94, shown * 1.6);
+      big.style.width = Math.round(w) + 'px';
+    }
+    if (film) {
+      big.src = el.currentSrc || el.src; big.poster = el.poster; big.controls = true; big.loop = el.loop; big.muted = el.muted; big.autoplay = true; big.playsInline = true; big.setAttribute('aria-label', label); el.pause();
+      big.addEventListener('loadedmetadata', function () { try { big.currentTime = el.currentTime; } catch (e) {} });
+    } else { big.alt = el.alt; big.onload = size; big.src = largest(el); }
+    d.className = 'zoom-view'; d.setAttribute('aria-label', label); x.type = 'button'; x.textContent = 'Close';
+    d.append(x, big); document.body.append(d); size(); addEventListener('resize', size);
+    d.addEventListener('click', function (e) { if (!film || e.target !== big) d.close(); });
+    d.addEventListener('close', function () { removeEventListener('resize', size); if (film) { big.pause(); big.removeAttribute('src'); } d.remove(); view = null; if (was) { var p = el.play(); if (p) p.catch(function () {}); } });
+    d.showModal();
+  }
+  function onFilm(e) {
+    var el = pick(e); if (!el || el.tagName !== 'VIDEO' || busy()) return;
+    var r = el.getBoundingClientRect(); if (el.controls && e.clientY > r.bottom - 56) return; // the player's own bar
+    e.preventDefault(); e.stopPropagation(); open(el);
+  }
+  document.addEventListener('click', onFilm, true);
+  window.addEventListener('click', function (e) { if (e.defaultPrevented || view || String(getSelection())) return; var el = pick(e); if (el && el.tagName === 'IMG' && !busy()) open(el); });
+  document.addEventListener('keydown', function (e) { var el = e.target; if (e.key === 'Enter' && el.hasAttribute && el.hasAttribute('data-zoom')) { e.preventDefault(); el.click(); } });
+  window.addEventListener('load', function () {
+    document.querySelectorAll('main img, main video').forEach(function (el) {
+      if (!media(el) || el.hasAttribute('tabindex') || el.closest('[aria-hidden=true]')) return;
+      el.tabIndex = 0; el.setAttribute('data-zoom', '');
+      if (el.tagName === 'IMG') { el.setAttribute('role', 'button'); el.setAttribute('aria-label', (el.alt || 'Picture') + '. Open larger'); }
+    });
   });
 })();
 </script>
